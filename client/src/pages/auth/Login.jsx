@@ -39,7 +39,10 @@ function Login() {
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-indigo-50 via-white to-purple-50 px-4 animate-fade-in">
-      <form onSubmit={handleSubmit} className="w-full max-w-md rounded-2xl bg-white p-8 shadow-2xl border border-gray-100 animate-slide-in-up">
+      <form onSubmit={handleSubmit} className="w-full max-w-md rounded-2xl bg-white p-8 shadow-2xl border border-gray-100 animate-slide-in-up relative">
+        <Link to="/" className="absolute top-4 left-4 inline-flex h-10 w-10 items-center justify-center rounded-full hover:bg-gray-100 transition-colors text-xl" title="Go back">
+          ←
+        </Link>
         <div className="text-center mb-6">
           <div className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-indigo-600 to-indigo-500 text-xl shadow-lg mb-4">🔐</div>
           <h1 className="text-3xl font-bold text-gray-900">Welcome Back</h1>

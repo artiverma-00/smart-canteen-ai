@@ -113,14 +113,13 @@ function Landing() {
         <div className="rounded-2xl bg-white p-6 shadow-md">
           <h2 className="text-3xl font-semibold text-gray-900">Gemini AI Optimization</h2>
           <p className="mt-2 text-sm text-gray-500">Demand forecasting and waste analysis powered by Gemini.</p>
-          <pre className="mt-4 overflow-x-auto rounded-xl bg-gray-900 p-4 text-xs text-gray-100">
-{`{
-  "demandForecast": { "lunch": 192, "snacks": 108 },
-  "wasteSuggestions": ["Reduce bread prep after 3PM", "Promote combo offers"],
-  "expectedWasteReduction": "8%"
-}`}
-          </pre>
-          <button type="button" className="mt-4 rounded-xl bg-indigo-600 px-4 py-2 text-sm font-medium text-white">Try AI Demo</button>
+          <p className="mt-4 text-sm text-gray-600">
+            Our AI-powered system analyzes historical data to predict demand, reduce waste, and optimize inventory for your canteen operations.
+          </p>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <Link to="/login" className="rounded-xl bg-indigo-600 px-4 py-2 text-sm font-medium text-white">Login to Access AI</Link>
+            <Link to="/register" className="rounded-xl border border-gray-200 bg-white px-4 py-2 text-sm font-medium text-gray-700">Get Started</Link>
+          </div>
         </div>
       </section>
 

@@ -1,12 +1,16 @@
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import Button from "../../components/ui/Button";
+import { registerWithPassword, loginWithPassword } from "../../services/authService";
+import useAuth from "../../hooks/useAuth";
 
 function Register() {
   const navigate = useNavigate();
-  const [form, setForm] = useState({ fullName: "", email: "", password: "", role: "Student" });
+  const { login, getRedirectPathByRole } = useAuth();
+  const [form, setForm] = useState({ fullName: "", email: "", password: "", role: "student" });
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [success, setSuccess] = useState("");
 
   const validate = () => {
     if (!form.fullName.trim()) return "Full name is required.";
@@ -26,10 +30,21 @@ function Register() {
     try {
       setLoading(true);
       setError("");
+      setSuccess("");
 
-      // TODO: Replace mock register with auth API/Supabase sign-up
-      await new Promise((resolve) => setTimeout(resolve, 450));
-      navigate("/login");
+      // Call registration function from authService
+      await registerWithPassword(form.email, form.password, {
+        fullName: form.fullName,
+        role: form.role
+      });
+      
+      // Auto-login after successful registration
+      setSuccess("✅ Account created! Logging you in...");
+      const result = await login(form.email, form.password);
+      const destination = getRedirectPathByRole(result.role);
+      
+      // Redirect to dashboard after login
+      setTimeout(() => navigate(destination, { replace: true }), 1000);
     } catch (err) {
       setError(err.message || "Registration failed.");
     } finally {
@@ -39,7 +54,10 @@ function Register() {
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-emerald-50 via-white to-indigo-50 px-4 animate-fade-in">
-      <form onSubmit={handleSubmit} className="w-full max-w-md rounded-2xl bg-white p-8 shadow-2xl border border-gray-100 animate-slide-in-up">
+      <form onSubmit={handleSubmit} className="w-full max-w-md rounded-2xl bg-white p-8 shadow-2xl border border-gray-100 animate-slide-in-up relative">
+        <Link to="/" className="absolute top-4 left-4 inline-flex h-10 w-10 items-center justify-center rounded-full hover:bg-gray-100 transition-colors text-xl" title="Go back">
+          ←
+        </Link>
         <div className="text-center mb-6">
           <div className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-emerald-600 to-emerald-500 text-xl shadow-lg mb-4">✨</div>
           <h1 className="text-3xl font-bold text-gray-900">Join Smart Canteen AI</h1>
@@ -84,8 +102,8 @@ function Register() {
               onChange={(event) => setForm((prev) => ({ ...prev, role: event.target.value }))}
               className="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100 bg-gray-50"
             >
-              <option>👨‍🎓 Student</option>
-              <option>👨‍💼 Staff</option>
+              <option value="student">👨‍🎓 Student</option>
+              <option value="staff">👨‍💼 Staff</option>
             </select>
           </div>
         </div>
@@ -93,6 +111,12 @@ function Register() {
         {error && (
           <div className="mt-4 rounded-xl bg-red-50 border border-red-200 p-3 animate-slide-in-down">
             <p className="text-sm text-red-700 font-medium">❌ {error}</p>
+          </div>
+        )}
+
+        {success && (
+          <div className="mt-4 rounded-xl bg-green-50 border border-green-200 p-3 animate-slide-in-down">
+            <p className="text-sm text-green-700 font-medium">{success}</p>
           </div>
         )}
 
